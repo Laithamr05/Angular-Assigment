@@ -1,44 +1,84 @@
 <div class="top-bar">
-  <h2>Products</h2>
-
-  <div>
-    <label>Filter by category: </label>
-    <kendo-dropdownlist
-      [data]="categoryOptions"
-      [(value)]="selectedCategory"
-      [style.width.px]="180"
-    ></kendo-dropdownlist>
-  </div>
-
-  <button kendoButton themeColor="primary" routerLink="/products/add">Add Product</button>
+  <h1>Products</h1>
+  <button kendoButton themeColor="primary" type="button" routerLink="/products/add">
+    Add product
+  </button>
 </div>
 
-<kendo-grid [data]="productService.products() | filterByCategory: selectedCategory">
-  <kendo-grid-column field="name" title="Name"></kendo-grid-column>
-  <kendo-grid-column field="category" title="Category"></kendo-grid-column>
-  <kendo-grid-column field="price" title="Price">
-    <ng-template kendoGridCellTemplate let-dataItem>
-      <span [appHighlightExpensive]="dataItem.price">{{ dataItem.price | currency }}</span>
-    </ng-template>
-  </kendo-grid-column>
-  <kendo-grid-column field="createdAt" title="Created">
-    <ng-template kendoGridCellTemplate let-dataItem>
-      {{ dataItem.createdAt | date: 'mediumDate' }}
-    </ng-template>
-  </kendo-grid-column>
-  <kendo-grid-column title="Actions" [width]="240">
-    <ng-template kendoGridCellTemplate let-dataItem>
-      <button kendoButton (click)="selectedProduct.set(dataItem)">View</button>
-      <button kendoButton [routerLink]="['/products', dataItem.id]">Edit</button>
-      <button kendoButton themeColor="error" (click)="onDelete(dataItem)">Delete</button>
-    </ng-template>
-  </kendo-grid-column>
-</kendo-grid>
-
-@if (selectedProduct()) {
-  <app-product-detail
-    [product]="selectedProduct()!"
-    (edit)="onEdit($event)"
-    (delete)="onDelete($event)"
-  ></app-product-detail>
+@if (loadFailed()) {
+  <p class="error" role="alert">Could not load products.</p>
+  <button kendoButton type="button" (click)="loadProducts()">Try again</button>
 }
+
+@if (deleteError(); as message) {
+  <p class="error" role="alert">{{ message }}</p>
+}
+
+<div class="grid-scroll" role="region" aria-label="Product table" tabindex="0">
+  <kendo-grid
+    class="product-grid"
+    [kendoGridBinding]="gridProducts()"
+    filterable="row"
+    [loading]="loading()"
+  >
+    <kendo-grid-column field="name" title="Name" />
+    <kendo-grid-column field="category" title="Category">
+      <ng-template kendoGridFilterCellTemplate let-filter>
+        <app-category-filter [filter]="filter" [categories]="productService.categories" />
+      </ng-template>
+    </kendo-grid-column>
+    <kendo-grid-column field="price" title="Price" filter="numeric">
+      <ng-template kendoGridFilterCellTemplate let-filter let-column="column">
+        <kendo-grid-numeric-filter-cell [column]="column" [filter]="filter" [min]="0" />
+      </ng-template>
+      <ng-template kendoGridCellTemplate let-product>
+        <span [appHighlightExpensive]="product.price">{{ product.price | currency }}</span>
+      </ng-template>
+    </kendo-grid-column>
+    <kendo-grid-column field="createdDate" title="Created" filter="date">
+      <ng-template kendoGridFilterCellTemplate let-filter let-column="column">
+        <kendo-grid-date-filter-cell [column]="column" [filter]="filter" operator="eq" />
+      </ng-template>
+      <ng-template kendoGridCellTemplate let-product>
+        {{ product.createdAt | date: 'mediumDate' }}
+      </ng-template>
+    </kendo-grid-column>
+    <kendo-grid-column title="Actions" [width]="208" [filterable]="false">
+      <ng-template kendoGridCellTemplate let-product>
+        <div class="row-actions">
+          <button kendoButton fillMode="flat" type="button" (click)="selectedId.set(product.id)">
+            View
+          </button>
+          <button
+            kendoButton
+            fillMode="flat"
+            type="button"
+            [routerLink]="['/products', product.id]"
+          >
+            Edit
+          </button>
+          <button
+            kendoButton
+            fillMode="flat"
+            themeColor="error"
+            type="button"
+            (click)="onDelete(product)"
+          >
+            Delete
+          </button>
+        </div>
+      </ng-template>
+    </kendo-grid-column>
+    <ng-template kendoGridNoRecordsTemplate>
+      @if (!loading() && !loadFailed()) {
+        {{ gridProducts().length ? 'No products match these filters.' : 'No products yet.' }}
+      }
+    </ng-template>
+  </kendo-grid>
+</div>
+
+@if (selectedProduct(); as product) {
+  <app-product-detail [product]="product" (edit)="onEdit($event)" (delete)="onDelete($event)" />
+}
+
+<router-outlet />

@@ -1,0 +1,44 @@
+section {
+  box-sizing: border-box;
+  width: min(100%, 27rem);
+  margin: clamp(0rem, 5vh, 3rem) auto 0;
+  padding: clamp(1.25rem, 5vw, 2.25rem);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--surface);
+  box-shadow: 0 0.75rem 2.5rem #2333430d;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.65rem, 5vw, 2rem);
+  line-height: 1.15;
+}
+
+small,
+.intro,
+.switch-account {
+  color: var(--muted);
+}
+
+.intro {
+  margin: -0.85rem 0 1.25rem;
+}
+
+button {
+  width: 100%;
+  min-height: 2.625rem;
+  margin-top: 0.25rem;
+  font-weight: 600;
+}
+
+.switch-account {
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.switch-account a {
+  font-weight: 600;
+}

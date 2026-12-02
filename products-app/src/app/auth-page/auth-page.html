@@ -1,0 +1,73 @@
+<section aria-labelledby="auth-heading">
+  <h1 id="auth-heading">{{ signup ? 'Create an account' : 'Sign in' }}</h1>
+
+  @if (returnUrl && !signup) {
+    <p class="intro">Sign in to manage products.</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="submitting()">
+    <div class="field">
+      <label for="username">Username</label>
+      <input
+        class="field-control"
+        id="username"
+        name="username"
+        autocomplete="username"
+        autocapitalize="none"
+        spellcheck="false"
+        formControlName="username"
+        [readonly]="submitting()"
+        [attr.aria-describedby]="signup ? 'username-hint' : null"
+        required
+      />
+      @if (signup) {
+        <small id="username-hint">Use 3–50 characters.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input
+        class="field-control"
+        id="password"
+        name="password"
+        type="password"
+        [attr.autocomplete]="signup ? 'new-password' : 'current-password'"
+        formControlName="password"
+        [readonly]="submitting()"
+        [attr.aria-describedby]="signup ? 'password-hint' : null"
+        required
+      />
+      @if (signup) {
+        <small id="password-hint">Use 8–72 characters.</small>
+      }
+    </div>
+
+    @if (error(); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+
+    <button
+      kendoButton
+      themeColor="primary"
+      type="submit"
+      [disabled]="form.invalid || submitting()"
+    >
+      @if (submitting()) {
+        {{ signup ? 'Creating account…' : 'Signing in…' }}
+      } @else {
+        {{ signup ? 'Create account' : 'Sign in' }}
+      }
+    </button>
+  </form>
+
+  <p class="switch-account">
+    @if (signup) {
+      Already have an account?
+      <a routerLink="/login" [queryParams]="{ returnUrl }">Sign in</a>
+    } @else {
+      New here?
+      <a routerLink="/signup" [queryParams]="{ returnUrl }">Create an account</a>
+    }
+  </p>
+</section>

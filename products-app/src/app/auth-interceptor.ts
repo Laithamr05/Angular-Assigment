@@ -13,9 +13,13 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
-      if (error.status === 401 && !req.url.includes('/api/auth/')) {
+      if (
+        error.status === 401 &&
+        token &&
+        authService.token() === token &&
+        !req.url.includes('/api/auth/')
+      ) {
         authService.logout();
-        alert('You need to login first');
       }
       return throwError(() => error);
     }),

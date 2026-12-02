@@ -1,36 +1,14 @@
 <header>
-  <h1>Products App</h1>
-  <nav>
-    <a routerLink="/products">Products</a>
-    <a routerLink="/products/add">Add Product</a>
-  </nav>
-
-  @if (authService.isLoggedIn()) {
-    <button kendoButton (click)="authService.logout()">Logout</button>
-  } @else {
-    <form class="login" (ngSubmit)="login()">
-      <kendo-textbox
-        name="username"
-        placeholder="Username"
-        [(ngModel)]="username"
-        aria-label="Username"
-      ></kendo-textbox>
-      <kendo-textbox
-        name="password"
-        type="password"
-        placeholder="Password"
-        [(ngModel)]="password"
-        aria-label="Password"
-      ></kendo-textbox>
-      <button kendoButton type="submit" [disabled]="!username || !password">Login</button>
-      <button kendoButton type="button" (click)="signup()" [disabled]="!username || !password">
-        Sign up
+  <nav aria-label="Main navigation">
+    <a class="brand" routerLink="/products">Products App</a>
+    @if (authService.isLoggedIn()) {
+      <button kendoButton fillMode="outline" type="button" (click)="authService.logout()">
+        Sign out
       </button>
-      @if (errorMessage) {
-        <small class="login-error" role="alert">{{ errorMessage }}</small>
-      }
-    </form>
-  }
+    } @else {
+      <a class="account-link" routerLink="/login">Sign in</a>
+    }
+  </nav>
 </header>
 
 <main>

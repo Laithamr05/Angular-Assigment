@@ -29,10 +29,6 @@ public class User {
         this.passwordHash = passwordHash;
     }
 
-    public Long getId() {
-        return id;
-    }
-
     public String getUsername() {
         return username;
     }

@@ -1,40 +1,44 @@
 header {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 10px 20px;
-  background-color: #2d3e50;
-  color: white;
+  background: #202e3c;
+  color: #fff;
 }
 
-header h1 {
-  font-size: 22px;
-  margin: 0;
+nav,
+main {
+  width: min(100% - 2 * var(--page-gutter), 75rem);
+  margin-inline: auto;
 }
 
 nav {
-  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.75rem;
 }
 
-nav a {
-  color: white;
-  margin-right: 15px;
+nav a,
+nav button {
+  color: inherit;
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.account-link {
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.account-link:hover {
+  background: #354657;
 }
 
 main {
-  padding: 20px;
-}
-
-.login {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.login kendo-textbox {
-  width: 140px;
-}
-
-.login-error {
-  color: #ffb4b4;
+  padding-block: clamp(1.5rem, 5vw, 3rem);
 }
