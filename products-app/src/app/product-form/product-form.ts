@@ -36,6 +36,8 @@ export class ProductForm {
   protected readonly saving = signal(false);
   protected readonly sessionExpired = signal(false);
   protected readonly error = signal('');
+  protected readonly suggesting = signal(false);
+  protected readonly suggestError = signal('');
   protected readonly form = new FormGroup({
     name: new FormControl('', {
       nonNullable: true,
@@ -91,6 +93,31 @@ export class ProductForm {
 
     this.dialog().nativeElement.close();
     void this.router.navigate(['/products'], { replaceUrl: true });
+  }
+
+  protected suggestCategory() {
+    const name = this.form.controls.name;
+    if (name.invalid) {
+      name.markAsTouched();
+      return;
+    }
+
+    this.suggestError.set('');
+    this.suggesting.set(true);
+    this.productService
+      .suggestCategory(name.value.trim())
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (category) => {
+          this.suggesting.set(false);
+          this.form.controls.category.setValue(category);
+          this.form.controls.category.markAsTouched();
+        },
+        error: () => {
+          this.suggesting.set(false);
+          this.suggestError.set('Could not suggest a category. Choose one yourself.');
+        },
+      });
   }
 
   protected save() {
