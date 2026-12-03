@@ -55,13 +55,26 @@
 
         <div class="field">
           <label for="product-category">Category</label>
-          <select id="product-category" class="field-control" formControlName="category" required>
-            <option value="" disabled>Choose a category</option>
-            @for (category of productService.categories; track category) {
-              <option [value]="category">{{ category }}</option>
-            }
-          </select>
-          @if (form.controls.category.invalid && form.controls.category.touched) {
+          <div class="category-row">
+            <select id="product-category" class="field-control" formControlName="category" required>
+              <option value="" disabled>Choose a category</option>
+              @for (category of productService.categories; track category) {
+                <option [value]="category">{{ category }}</option>
+              }
+            </select>
+            <button
+              kendoButton
+              type="button"
+              fillMode="outline"
+              [disabled]="suggesting()"
+              (click)="suggestCategory()"
+            >
+              {{ suggesting() ? 'Suggesting…' : 'Suggest' }}
+            </button>
+          </div>
+          @if (suggestError(); as message) {
+            <small class="error" role="alert">{{ message }}</small>
+          } @else if (form.controls.category.invalid && form.controls.category.touched) {
             <small class="error">Choose a category.</small>
           }
         </div>

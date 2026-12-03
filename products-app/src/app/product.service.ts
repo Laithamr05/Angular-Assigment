@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
-import { Observable, of, switchMap, tap } from 'rxjs';
+import { Observable, map, of, switchMap, tap } from 'rxjs';
 import { Product } from './product';
 
 @Injectable({
@@ -47,6 +47,12 @@ export class ProductService {
           ),
         ),
       );
+  }
+
+  suggestCategory(name: string) {
+    return this.http
+      .post<{ category: string }>('/ai/suggest-category', { name, categories: this.categories })
+      .pipe(map((response) => response.category));
   }
 
   deleteProduct(id: number) {

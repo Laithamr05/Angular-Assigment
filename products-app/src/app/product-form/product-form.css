@@ -61,3 +61,13 @@ fieldset {
 .status {
   color: var(--muted);
 }
+
+.category-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.category-row button {
+  flex-shrink: 0;
+  min-height: 2.625rem;
+}
